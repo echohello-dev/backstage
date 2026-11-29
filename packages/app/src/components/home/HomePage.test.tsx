@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderInTestApp, TestApiProvider } from '@backstage/test-utils';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { Entity } from '@backstage/catalog-model';
@@ -18,6 +19,87 @@ const LocationDisplay = () => {
     <div data-testid="location">{location.pathname + location.search}</div>
   );
 };
+
+describe('HomePage recommended template links', () => {
+  const getEntities = jest.fn();
+  const renderTemplates = (items: Entity[]) => {
+    getEntities.mockImplementation(({ filter }) =>
+      Promise.resolve({ items: filter[0].kind === 'template' ? items : [] }),
+    );
+    return renderInTestApp(
+      <TestApiProvider apis={[[catalogApiRef, { getEntities }]]}>
+        <HomePage />
+        <LocationDisplay />
+      </TestApiProvider>,
+    );
+  };
+
+  beforeEach(() => {
+    getEntities.mockReset();
+  });
+
+  it.each([undefined, 'default', 'platform'])(
+    'opens a recommended template in namespace %s using Tab and Enter',
+    async namespace => {
+      const user = userEvent.setup();
+      await renderTemplates([
+        {
+          apiVersion: 'scaffolder.backstage.io/v1beta3',
+          kind: 'Template',
+          metadata: {
+            name: 'new-service',
+            namespace,
+            title: 'New service',
+            description: 'Create a service from a recommended template',
+            tags: ['recommended', 'family:service'],
+          },
+        },
+      ]);
+
+      const link = screen.getByRole('link', {
+        name: 'Preview New service template',
+      });
+      const destination = `/self-service/templates/${
+        namespace || 'default'
+      }/new-service`;
+      expect(link).toHaveAttribute('href', destination);
+
+      for (let i = 0; i < 30 && document.activeElement !== link; i++) {
+        await user.tab();
+      }
+      expect(link).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(screen.getByTestId('location')).toHaveTextContent(destination);
+    },
+  );
+
+  it('keeps same-name templates in different namespaces as distinct links and falls back to the entity name', async () => {
+    await renderTemplates(
+      ['default', 'platform'].map(namespace => ({
+        apiVersion: 'scaffolder.backstage.io/v1beta3',
+        kind: 'Template',
+        metadata: { name: 'new-service', namespace },
+      })),
+    );
+
+    const links = screen.getAllByRole('link', {
+      name: 'Preview new-service template',
+    });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute(
+      'href',
+      '/self-service/templates/default/new-service',
+    );
+    expect(links[1]).toHaveAttribute(
+      'href',
+      '/self-service/templates/platform/new-service',
+    );
+    fireEvent.click(links[1]);
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/self-service/templates/platform/new-service',
+    );
+  });
+});
 
 describe('HomePage component lifecycles', () => {
   const getEntities = jest.fn();

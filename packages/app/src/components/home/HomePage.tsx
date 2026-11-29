@@ -41,7 +41,7 @@ import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Entity } from '@backstage/catalog-model';
 
 const SearchTextField = styled(TextField)(({ theme }) => ({
@@ -113,6 +113,7 @@ interface RecentEntity {
 
 interface Template {
   name: string;
+  namespace: string;
   title: string;
   description: string;
   tags: string[];
@@ -264,6 +265,7 @@ export const HomePage = () => {
           .slice(0, 4)
           .map((t: Entity) => ({
             name: t.metadata.name,
+            namespace: t.metadata.namespace || 'default',
             title: t.metadata.title || t.metadata.name,
             description: t.metadata.description || 'No description available',
             tags: (t.metadata.tags as string[]) || [],
@@ -459,7 +461,12 @@ export const HomePage = () => {
     templatesContent = (
       <Grid container spacing={3}>
         {templates.map(template => (
-          <Grid item xs={12} sm={6} key={template.name}>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            key={`${template.namespace}/${template.name}`}
+          >
             <Card
               sx={{
                 height: '100%',
@@ -470,53 +477,64 @@ export const HomePage = () => {
                   boxShadow: theme.shadows[4],
                 },
               }}
-              onClick={() =>
-                navigate(`/self-service/templates/default/${template.name}`)
-              }
             >
-              <CardContent>
-                <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-                  {template.title}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{
-                    mb: 2,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {template.description}
-                </Typography>
-                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                  {template.tags
-                    .filter(tag => tag.startsWith('family:'))
-                    .map(tag => (
-                      <Chip
-                        key={tag}
-                        label={tag.replace('family:', '')}
-                        size="small"
-                        color="primary"
-                        variant="outlined"
-                        sx={{ fontSize: '0.7rem' }}
-                      />
-                    ))}
-                  {template.tags
-                    .filter(tag => !tag.startsWith('family:'))
-                    .slice(0, 3)
-                    .map(tag => (
-                      <Chip
-                        key={tag}
-                        label={tag}
-                        size="small"
-                        sx={{ fontSize: '0.7rem' }}
-                      />
-                    ))}
-                </Box>
-              </CardContent>
+              <CardActionArea
+                component={RouterLink}
+                to={`/self-service/templates/${template.namespace}/${template.name}`}
+                aria-label={`Preview ${template.title} template`}
+                sx={{
+                  height: '100%',
+                  '&.Mui-focusVisible': {
+                    outline: '2px solid',
+                    outlineColor: 'primary.main',
+                    outlineOffset: '-2px',
+                  },
+                }}
+              >
+                <CardContent>
+                  <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
+                    {template.title}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{
+                      mb: 2,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {template.description}
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                    {template.tags
+                      .filter(tag => tag.startsWith('family:'))
+                      .map(tag => (
+                        <Chip
+                          key={tag}
+                          label={tag.replace('family:', '')}
+                          size="small"
+                          color="primary"
+                          variant="outlined"
+                          sx={{ fontSize: '0.7rem' }}
+                        />
+                      ))}
+                    {template.tags
+                      .filter(tag => !tag.startsWith('family:'))
+                      .slice(0, 3)
+                      .map(tag => (
+                        <Chip
+                          key={tag}
+                          label={tag}
+                          size="small"
+                          sx={{ fontSize: '0.7rem' }}
+                        />
+                      ))}
+                  </Box>
+                </CardContent>
+              </CardActionArea>
             </Card>
           </Grid>
         ))}
