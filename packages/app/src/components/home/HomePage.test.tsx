@@ -101,6 +101,89 @@ describe('HomePage recommended template links', () => {
   });
 });
 
+describe('HomePage onboarding document links', () => {
+  const getEntities = jest.fn();
+  const renderDocs = (items: Entity[]) => {
+    getEntities.mockImplementation(({ filter }) =>
+      Promise.resolve({
+        items: filter[0]['metadata.tags'] === 'onboarding' ? items : [],
+      }),
+    );
+    return renderInTestApp(
+      <TestApiProvider apis={[[catalogApiRef, { getEntities }]]}>
+        <HomePage />
+        <LocationDisplay />
+      </TestApiProvider>,
+    );
+  };
+
+  beforeEach(() => {
+    getEntities.mockReset();
+  });
+
+  it.each([undefined, 'default', 'platform'])(
+    'opens an onboarding document in namespace %s using Tab and Enter',
+    async namespace => {
+      const user = userEvent.setup();
+      await renderDocs([
+        {
+          apiVersion: 'backstage.io/v1alpha1',
+          kind: 'Component',
+          metadata: {
+            name: 'portal-docs',
+            namespace,
+            title: 'Portal Docs',
+            description: 'Get started with the developer portal',
+            tags: ['onboarding'],
+          },
+        },
+      ]);
+
+      const link = screen.getByRole('link', { name: 'Read Portal Docs' });
+      const destination = `/docs/${namespace || 'default'}/component/portal-docs`;
+      expect(link).toHaveAttribute('href', destination);
+      expect(
+        within(link).getByText('Get started with the developer portal'),
+      ).toBeInTheDocument();
+
+      for (let i = 0; i < 30 && document.activeElement !== link; i++) {
+        await user.tab();
+      }
+      expect(link).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(screen.getByTestId('location')).toHaveTextContent(destination);
+    },
+  );
+
+  it('keeps same-name documents in different namespaces and kinds distinct and falls back to the entity name', async () => {
+    const identities = [
+      { namespace: 'default', kind: 'Component' },
+      { namespace: 'platform', kind: 'Component' },
+      { namespace: 'platform', kind: 'API' },
+    ];
+    await renderDocs(
+      identities.map(({ namespace, kind }) => ({
+        apiVersion: 'backstage.io/v1alpha1',
+        kind,
+        metadata: { name: 'portal-docs', namespace },
+      })),
+    );
+
+    const links = screen.getAllByRole('link', { name: 'Read portal-docs' });
+    expect(links).toHaveLength(identities.length);
+    identities.forEach(({ namespace, kind }, index) => {
+      expect(links[index]).toHaveAttribute(
+        'href',
+        `/docs/${namespace}/${kind.toLowerCase()}/portal-docs`,
+      );
+    });
+    fireEvent.click(links[2]);
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/docs/platform/api/portal-docs',
+    );
+  });
+});
+
 describe('HomePage component lifecycles', () => {
   const getEntities = jest.fn();
   const renderPage = () =>

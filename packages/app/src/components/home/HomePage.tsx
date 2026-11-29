@@ -579,7 +579,12 @@ export const HomePage = () => {
     onboardingDocsContent = (
       <Grid container spacing={3}>
         {onboardingDocs.map(doc => (
-          <Grid item xs={12} sm={6} key={doc.name}>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            key={`${doc.namespace}/${doc.kind}/${doc.name}`}
+          >
             <Card
               sx={{
                 height: '100%',
@@ -590,38 +595,49 @@ export const HomePage = () => {
                   boxShadow: theme.shadows[4],
                 },
               }}
-              onClick={() =>
-                navigate(`/docs/${doc.namespace}/${doc.kind}/${doc.name}`)
-              }
             >
-              <CardContent>
-                <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-                  {doc.title}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{
-                    mb: 2,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {doc.description}
-                </Typography>
-                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                  {doc.tags.slice(0, 3).map(tag => (
-                    <Chip
-                      key={tag}
-                      label={tag}
-                      size="small"
-                      sx={{ fontSize: '0.7rem' }}
-                    />
-                  ))}
-                </Box>
-              </CardContent>
+              <CardActionArea
+                component={RouterLink}
+                to={`/docs/${doc.namespace}/${doc.kind}/${doc.name}`}
+                aria-label={`Read ${doc.title}`}
+                sx={{
+                  height: '100%',
+                  '&.Mui-focusVisible': {
+                    outline: '2px solid',
+                    outlineColor: 'primary.main',
+                    outlineOffset: '-2px',
+                  },
+                }}
+              >
+                <CardContent>
+                  <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
+                    {doc.title}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{
+                      mb: 2,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {doc.description}
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                    {doc.tags.slice(0, 3).map(tag => (
+                      <Chip
+                        key={tag}
+                        label={tag}
+                        size="small"
+                        sx={{ fontSize: '0.7rem' }}
+                      />
+                    ))}
+                  </Box>
+                </CardContent>
+              </CardActionArea>
             </Card>
           </Grid>
         ))}
