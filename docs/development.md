@@ -21,6 +21,10 @@ for the installed Backstage release when upgrading.
 
 `mise run build` builds the Docker image locally. It does not publish an image.
 
+The frontend Jest setup in `packages/app/src/setupTests.ts` gives each test
+60 seconds so full-page renders and user interactions can finish on busy
+developer machines and CI runners.
+
 ## Creating a New Plugin
 
 On the command line, run the following command to create a new plugin.

@@ -77,10 +77,6 @@ describe('HomePage recommended template links', () => {
       await user.keyboard('{Enter}');
       expect(screen.getByTestId('location')).toHaveTextContent(destination);
     },
-    // The home page grew six focusable catalog overview cards, so the tab
-    // traversal to the template and document cards is longer than the
-    // default five second budget allows on a busy machine.
-    30000,
   );
 
   it('keeps same-name templates in different namespaces as distinct links and falls back to the entity name', async () => {
@@ -163,8 +159,6 @@ describe('HomePage onboarding document links', () => {
       await user.keyboard('{Enter}');
       expect(screen.getByTestId('location')).toHaveTextContent(destination);
     },
-    // Same longer budget as the template link traversal above.
-    30000,
   );
 
   it('keeps same-name documents in different namespaces and kinds distinct and falls back to the entity name', async () => {
