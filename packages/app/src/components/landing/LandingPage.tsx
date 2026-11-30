@@ -45,9 +45,9 @@ const FeatureCard = styled(Box)(({ theme }) => ({
 const highlights = [
   {
     title: 'Software templates',
-    body: 'Start a service, docs site or AI worker from a template that publishes to GitHub and registers itself in the catalog.',
+    body: 'Guests can browse service, docs site and AI worker templates, and preview their forms and steps in the showcase. Running a template requires developer permissions.',
     link: '/self-service',
-    linkLabel: 'Use a template',
+    linkLabel: 'Browse templates',
   },
   {
     title: 'Software catalog',
