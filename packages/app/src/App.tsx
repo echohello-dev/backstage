@@ -10,7 +10,11 @@ import {
   CatalogImportPage,
   catalogImportPlugin,
 } from '@backstage/plugin-catalog-import';
-import { ScaffolderPage, scaffolderPlugin } from '@backstage/plugin-scaffolder';
+import {
+  ScaffolderPage,
+  scaffolderPlugin,
+  scaffolderTranslationRef,
+} from '@backstage/plugin-scaffolder';
 import { orgPlugin } from '@backstage/plugin-org';
 import { SearchPage } from '@backstage/plugin-search';
 import {
@@ -45,6 +49,7 @@ import { HomePage } from './components/home/HomePage';
 import CssBaseline from '@mui/material/CssBaseline';
 import { PlausibleAnalytics } from '@internal/backstage-plugin-plausible';
 import { githubAuthApiRef, gitlabAuthApiRef } from '@backstage/core-plugin-api';
+import { createTranslationMessages } from '@backstage/core-plugin-api/alpha';
 import {
   brandDarkTheme,
   brandLightTheme,
@@ -58,6 +63,19 @@ import { LandingPage } from './components/landing';
 
 const app = createApp({
   apis,
+  __experimentalTranslations: {
+    resources: [
+      createTranslationMessages({
+        ref: scaffolderTranslationRef,
+        messages: {
+          'templateListPage.title': 'Browse software templates',
+          'templateListPage.pageTitle': 'Browse software templates',
+          'templateListPage.subtitle':
+            'Guests can preview template forms and steps in the Showcase. Running templates requires developer permissions.',
+        },
+      }),
+    ],
+  },
   bindRoutes({ bind }) {
     bind(catalogPlugin.externalRoutes, {
       createComponent: scaffolderPlugin.routes.root,
