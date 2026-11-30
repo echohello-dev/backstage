@@ -34,7 +34,7 @@ describe('ExplorePage', () => {
       categories.getByRole('button', { name: /^All \(/, pressed: false }),
     ).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('4 tools available');
-    expect(screen.getAllByRole('link', { name: 'Visit' })).toHaveLength(4);
+    expect(screen.getAllByRole('link', { name: /^Visit / })).toHaveLength(4);
     expect(screen.queryByText('AWS Console')).not.toBeInTheDocument();
   });
 
@@ -110,7 +110,7 @@ describe('ExplorePage', () => {
       expect(screen.getByRole('status')).toHaveTextContent(
         `${count} tool${count === 1 ? '' : 's'} available`,
       );
-      expect(screen.getAllByRole('link', { name: 'Visit' })).toHaveLength(
+      expect(screen.getAllByRole('link', { name: /^Visit / })).toHaveLength(
         count,
       );
     },

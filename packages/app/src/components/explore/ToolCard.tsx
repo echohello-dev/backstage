@@ -16,6 +16,7 @@ interface ToolCardProps {
 export const ToolCard = ({ tool }: ToolCardProps) => {
   const theme = useTheme();
   const categoryColor = categoryColors[tool.category];
+  const actionLabel = `${tool.isInternal ? 'Open' : 'Visit'} ${tool.name}`;
 
   return (
     <Card
@@ -110,6 +111,9 @@ export const ToolCard = ({ tool }: ToolCardProps) => {
       <CardActions sx={{ px: 2, pb: 2, pt: 0 }}>
         <Button
           href={tool.url}
+          aria-label={
+            tool.isInternal ? undefined : `${actionLabel} (opens in a new tab)`
+          }
           target={tool.isInternal ? '_self' : '_blank'}
           rel={tool.isInternal ? undefined : 'noopener noreferrer'}
           variant="outlined"
@@ -117,7 +121,7 @@ export const ToolCard = ({ tool }: ToolCardProps) => {
           endIcon={!tool.isInternal && <OpenInNewIcon fontSize="small" />}
           fullWidth
         >
-          {tool.isInternal ? 'Open' : 'Visit'}
+          {actionLabel}
         </Button>
       </CardActions>
     </Card>
