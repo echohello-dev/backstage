@@ -355,46 +355,65 @@ export const HomePage = () => {
     {
       icon: <WidgetsIcon />,
       label: 'Services',
+      countNoun: { one: 'service', many: 'services' },
       count: stats.services,
       path: '/catalog?filters[kind]=component&filters[type]=service',
       color: theme.palette.primary.main,
+      ariaLabel: 'Browse services in the catalog',
     },
     {
       icon: <ApiIcon />,
       label: 'APIs',
+      countNoun: { one: 'API', many: 'APIs' },
       count: stats.apis,
       path: '/api-docs',
       color: theme.palette.secondary.main,
+      ariaLabel: 'Explore APIs in the API explorer',
     },
     {
       icon: <CategoryIcon />,
       label: 'Components',
+      countNoun: { one: 'component', many: 'components' },
       count: stats.components,
       path: '/catalog?filters[kind]=component',
       color: theme.palette.info.main,
+      ariaLabel: 'Browse components in the catalog',
     },
     {
       icon: <AccountTreeIcon />,
       label: 'Systems',
+      countNoun: { one: 'system', many: 'systems' },
       count: stats.systems,
       path: '/catalog?filters[kind]=system',
       color: theme.palette.success.main,
+      ariaLabel: 'Browse systems in the catalog',
     },
     {
       icon: <LibraryBooksIcon />,
       label: 'Documentation',
+      countNoun: { one: 'document', many: 'documents' },
       count: stats.docs,
       path: '/docs',
       color: theme.palette.warning.main,
+      ariaLabel: 'Read documentation',
     },
     {
       icon: <GroupsIcon />,
       label: 'Teams',
+      countNoun: { one: 'team', many: 'teams' },
       count: stats.groups,
       path: '/catalog?filters[kind]=group',
       color: theme.palette.error.main,
+      ariaLabel: 'Browse teams in the catalog',
     },
-  ];
+  ].map(item => ({
+    ...item,
+    ariaLabel: stats.loading
+      ? item.ariaLabel
+      : `${item.ariaLabel}, ${item.count} ${
+          item.count === 1 ? item.countNoun.one : item.countNoun.many
+        }`,
+  }));
 
   let lifecycleContent: ReactNode;
   if (stats.loading) {
@@ -841,31 +860,45 @@ export const HomePage = () => {
           <Grid container spacing={3}>
             {catalogItems.map(item => (
               <Grid item xs={6} sm={4} md={2} key={item.label}>
-                <StatCard onClick={() => navigate(item.path)}>
-                  <CardContent sx={{ textAlign: 'center', py: 3 }}>
-                    <Avatar
-                      sx={{
-                        width: 48,
-                        height: 48,
-                        mx: 'auto',
-                        mb: 1.5,
-                        bgcolor: `${item.color}20`,
-                        color: item.color,
-                      }}
-                    >
-                      {item.icon}
-                    </Avatar>
-                    <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
-                      {stats.loading ? (
-                        <Skeleton width={40} sx={{ mx: 'auto' }} />
-                      ) : (
-                        item.count
-                      )}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {item.label}
-                    </Typography>
-                  </CardContent>
+                <StatCard>
+                  <CardActionArea
+                    component={RouterLink}
+                    to={item.path}
+                    aria-label={item.ariaLabel}
+                    sx={{
+                      height: '100%',
+                      '&.Mui-focusVisible': {
+                        outline: '2px solid',
+                        outlineColor: 'primary.main',
+                        outlineOffset: '-2px',
+                      },
+                    }}
+                  >
+                    <CardContent sx={{ textAlign: 'center', py: 3 }}>
+                      <Avatar
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          mx: 'auto',
+                          mb: 1.5,
+                          bgcolor: `${item.color}20`,
+                          color: item.color,
+                        }}
+                      >
+                        {item.icon}
+                      </Avatar>
+                      <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
+                        {stats.loading ? (
+                          <Skeleton width={40} sx={{ mx: 'auto' }} />
+                        ) : (
+                          item.count
+                        )}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {item.label}
+                      </Typography>
+                    </CardContent>
+                  </CardActionArea>
                 </StatCard>
               </Grid>
             ))}

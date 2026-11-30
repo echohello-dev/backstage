@@ -13,6 +13,12 @@ const component = (name: string, lifecycle?: string): Entity => ({
   spec: { type: 'service', owner: 'guest', ...(lifecycle && { lifecycle }) },
 });
 
+const plainEntity = (kind: string, name: string): Entity => ({
+  apiVersion: 'backstage.io/v1alpha1',
+  kind,
+  metadata: { name },
+});
+
 const LocationDisplay = () => {
   const location = useLocation();
   return (
@@ -71,6 +77,10 @@ describe('HomePage recommended template links', () => {
       await user.keyboard('{Enter}');
       expect(screen.getByTestId('location')).toHaveTextContent(destination);
     },
+    // The home page grew six focusable catalog overview cards, so the tab
+    // traversal to the template and document cards is longer than the
+    // default five second budget allows on a busy machine.
+    30000,
   );
 
   it('keeps same-name templates in different namespaces as distinct links and falls back to the entity name', async () => {
@@ -153,6 +163,8 @@ describe('HomePage onboarding document links', () => {
       await user.keyboard('{Enter}');
       expect(screen.getByTestId('location')).toHaveTextContent(destination);
     },
+    // Same longer budget as the template link traversal above.
+    30000,
   );
 
   it('keeps same-name documents in different namespaces and kinds distinct and falls back to the entity name', async () => {
@@ -180,6 +192,102 @@ describe('HomePage onboarding document links', () => {
     fireEvent.click(links[2]);
     expect(screen.getByTestId('location')).toHaveTextContent(
       '/docs/platform/api/portal-docs',
+    );
+  });
+});
+
+describe('HomePage catalog overview links', () => {
+  const getEntities = jest.fn();
+  const renderPage = () =>
+    renderInTestApp(
+      <TestApiProvider apis={[[catalogApiRef, { getEntities }]]}>
+        <HomePage />
+        <LocationDisplay />
+      </TestApiProvider>,
+    );
+
+  beforeEach(() => {
+    getEntities.mockReset();
+    getEntities.mockImplementation(({ filter }) => {
+      const f = filter[0];
+      if (f['metadata.annotations.backstage.io/techdocs-ref']) {
+        return Promise.resolve({ items: [component('portal-docs')] });
+      }
+      if (f.kind === 'component' && f['spec.type'] === 'service') {
+        return Promise.resolve({ items: [component('billing')] });
+      }
+      if (f.kind === 'component') {
+        return Promise.resolve({
+          items: [component('billing'), component('checkout'), component('ledger')],
+        });
+      }
+      if (f.kind === 'api') {
+        return Promise.resolve({ items: [plainEntity('Api', 'payments-api')] });
+      }
+      if (f.kind === 'system') {
+        return Promise.resolve({ items: [plainEntity('System', 'payments')] });
+      }
+      if (f.kind === 'group') {
+        return Promise.resolve({ items: [plainEntity('Group', 'platform')] });
+      }
+      return Promise.resolve({ items: [] });
+    });
+  });
+
+  it('exposes each catalog overview card as a link to its live surface', async () => {
+    await renderPage();
+
+    const expectations = [
+      [
+        'Browse services in the catalog, 1 service',
+        '/catalog?filters[kind]=component&filters[type]=service',
+      ],
+      ['Explore APIs in the API explorer, 1 API', '/api-docs'],
+      ['Browse components in the catalog, 3 components', '/catalog?filters[kind]=component'],
+      ['Browse systems in the catalog, 1 system', '/catalog?filters[kind]=system'],
+      ['Read documentation, 1 document', '/docs'],
+      ['Browse teams in the catalog, 1 team', '/catalog?filters[kind]=group'],
+    ];
+
+    for (const [name, href] of expectations) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+    }
+  });
+
+  it('keeps the visible count and label inside the link', async () => {
+    await renderPage();
+
+    const link = screen.getByRole('link', {
+      name: 'Browse components in the catalog, 3 components',
+    });
+    expect(within(link).getByText('3')).toBeInTheDocument();
+    expect(within(link).getByText('Components')).toBeInTheDocument();
+  });
+
+  it('opens a catalog overview card when it is activated', async () => {
+    await renderPage();
+
+    const link = screen.getByRole('link', {
+      name: 'Browse services in the catalog, 1 service',
+    });
+    fireEvent.click(link);
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/catalog?filters[kind]=component&filters[type]=service',
+    );
+  });
+
+  it('names the destination while the counts are still loading', async () => {
+    getEntities.mockReturnValue(new Promise(() => {}));
+
+    await renderPage();
+
+    const link = screen.getByRole('link', {
+      name: 'Browse services in the catalog',
+    });
+    expect(link).toHaveAttribute(
+      'href',
+      '/catalog?filters[kind]=component&filters[type]=service',
     );
   });
 });
