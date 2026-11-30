@@ -77,6 +77,7 @@ export const LandingPage = () => {
       <Content>
         <HeroSection data-testid="landing-hero">
           <Typography
+            component="h1"
             variant="h2"
             sx={{
               fontWeight: 800,
@@ -88,6 +89,7 @@ export const LandingPage = () => {
             Everything your developers need, in one portal
           </Typography>
           <Typography
+            component="p"
             variant="h6"
             color="text.secondary"
             sx={{ fontWeight: 400, maxWidth: 640 }}
@@ -150,7 +152,7 @@ export const LandingPage = () => {
           data-testid="landing-highlights"
           sx={{ mt: 6 }}
         >
-          <Typography variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
+          <Typography component="h2" variant="h4" sx={{ fontWeight: 800, mb: 3 }}>
             What you can try
           </Typography>
           <Box
@@ -162,7 +164,7 @@ export const LandingPage = () => {
           >
             {highlights.map(highlight => (
               <FeatureCard key={highlight.title}>
-                <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                <Typography component="h3" variant="h5" sx={{ fontWeight: 700 }}>
                   {highlight.title}
                 </Typography>
                 <Typography color="text.secondary" sx={{ flexGrow: 1 }}>
@@ -198,7 +200,7 @@ export const LandingPage = () => {
             gap: 2,
           }}
         >
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+          <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
             Ready to look around?
           </Typography>
           <Typography color="text.secondary" sx={{ maxWidth: 640 }}>
