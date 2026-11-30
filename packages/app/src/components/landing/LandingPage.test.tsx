@@ -3,6 +3,28 @@ import { renderInTestApp } from '@backstage/test-utils';
 import { LandingPage } from './LandingPage';
 
 describe('LandingPage', () => {
+  it('provides a logical heading outline for visitors navigating by headings', async () => {
+    await renderInTestApp(<LandingPage />);
+
+    expect(
+      screen.getAllByRole('heading').map(heading => ({
+        level: heading.tagName,
+        name: heading.textContent,
+      })),
+    ).toEqual([
+      {
+        level: 'H1',
+        name: 'Everything your developers need, in one portal',
+      },
+      { level: 'H2', name: 'What you can try' },
+      { level: 'H3', name: 'Software templates' },
+      { level: 'H3', name: 'Software catalog' },
+      { level: 'H3', name: 'GitHub integration' },
+      { level: 'H3', name: 'Answer engine' },
+      { level: 'H2', name: 'Ready to look around?' },
+    ]);
+  });
+
   it('renders the hero headline and value prop', async () => {
     await renderInTestApp(<LandingPage />);
 
