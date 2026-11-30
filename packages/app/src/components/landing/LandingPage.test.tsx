@@ -72,12 +72,20 @@ describe('LandingPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('links each highlight to its live surface', async () => {
+  it('explains guest template previews before linking to the template catalog', async () => {
     await renderInTestApp(<LandingPage />);
 
     expect(
-      screen.getByRole('link', { name: 'Use a template' }),
+      screen.getByText(/preview their forms and steps in the showcase/),
+    ).toHaveTextContent('Running a template requires developer permissions.');
+    expect(
+      screen.getByRole('link', { name: 'Browse templates' }),
     ).toHaveAttribute('href', '/self-service');
+  });
+
+  it('links the other highlights to their live surfaces', async () => {
+    await renderInTestApp(<LandingPage />);
+
     expect(
       screen.getByRole('link', { name: 'Browse services' }),
     ).toHaveAttribute('href', '/catalog');
