@@ -32,3 +32,28 @@ Template cards are safe for a guest to open and read. Submitting one will be den
 
 - Signed-in GitHub and GitLab users only get write access if their catalog user belongs to `developers`. Membership is managed in the catalog entities, not in the OAuth provider.
 - The demo data under `examples/` is sample data. It proves the portal surfaces work and is not real service ownership data.
+
+## Guest smoke check
+
+Follow [Run the demo locally](index.md#run-the-demo-locally) to start the
+stack. Before sharing a deployment, repeat the same checks against its URL
+in a fresh private browser window so an existing session cannot affect the
+result.
+
+1. Select **Enter** on the **Guest** card. The portal home should open without
+   an OAuth prompt.
+2. In **Catalog**, open **Developer Portal Docs**. The entity page
+   should show its overview and a **Docs** tab. Open the tab and check
+   that the **Getting Started** page renders after the initial build.
+3. On the full **Search** page (`/search`), search for `developers` under
+   **Software Catalog**. Open the `developers` result and check that it
+   shows the **Developers** group. Search indexes can take time to
+   populate after startup.
+4. Open **Self-Service** and check that the catalogue explains guest preview
+   access. Go to **Showcase** and select **Preview template** on the
+   **AI Hub Service** card. The template form should show the service details.
+   Stop at the preview without submitting the form.
+
+Record the environment URL, revision if known, and any failed step with
+the page URL and visible error. Record a search miss separately from a
+failure to open the entity or render its TechDocs page.
