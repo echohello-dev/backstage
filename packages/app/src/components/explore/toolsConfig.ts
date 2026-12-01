@@ -110,9 +110,8 @@ export const defaultTools: Tool[] = [
     name: 'Kubernetes Dashboard',
     description: 'Web-based Kubernetes user interface',
     category: 'infrastructure',
-    url: '/kubernetes',
+    url: 'https://kubernetes.io/docs/tasks/access-application-cluster/web-dashboard/',
     tags: ['k8s', 'containers'],
-    isInternal: true,
   },
   {
     id: 'terraform',
@@ -129,7 +128,7 @@ export const defaultTools: Tool[] = [
     name: 'Grafana',
     description: 'Metrics visualization and dashboards',
     category: 'monitoring',
-    url: 'https://grafana.example.com',
+    url: 'https://grafana.com',
     tags: ['metrics', 'dashboards'],
   },
   {
@@ -163,7 +162,7 @@ export const defaultTools: Tool[] = [
     name: 'Confluence',
     description: 'Team documentation and knowledge base',
     category: 'documentation',
-    url: 'https://confluence.example.com',
+    url: 'https://www.atlassian.com/software/confluence',
     tags: ['wiki', 'docs'],
   },
   {
@@ -216,7 +215,7 @@ export const defaultTools: Tool[] = [
     name: 'HashiCorp Vault',
     description: 'Secrets management and data protection',
     category: 'security',
-    url: 'https://vault.example.com',
+    url: 'https://www.hashicorp.com/products/vault',
     tags: ['secrets', 'encryption'],
   },
   {
@@ -232,7 +231,7 @@ export const defaultTools: Tool[] = [
     name: 'SonarQube',
     description: 'Code quality and security analysis',
     category: 'security',
-    url: 'https://sonarqube.example.com',
+    url: 'https://www.sonarsource.com/products/sonarqube/',
     tags: ['code-quality', 'static-analysis'],
   },
 
@@ -250,7 +249,7 @@ export const defaultTools: Tool[] = [
     name: 'Redash',
     description: 'Data visualization and dashboards',
     category: 'data',
-    url: 'https://redash.example.com',
+    url: 'https://redash.com',
     tags: ['dashboards', 'sql'],
   },
   {
@@ -258,7 +257,7 @@ export const defaultTools: Tool[] = [
     name: 'Apache Airflow',
     description: 'Workflow orchestration platform',
     category: 'data',
-    url: 'https://airflow.example.com',
+    url: 'https://airflow.apache.org',
     tags: ['etl', 'pipelines'],
   },
 
@@ -268,7 +267,7 @@ export const defaultTools: Tool[] = [
     name: 'Jira',
     description: 'Project and issue tracking',
     category: 'productivity',
-    url: 'https://jira.example.com',
+    url: 'https://www.atlassian.com/software/jira',
     tags: ['issues', 'agile'],
   },
   {
