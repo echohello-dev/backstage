@@ -114,13 +114,13 @@ export const showcaseItems: ShowcaseItem[] = [
   },
   {
     id: 'github-catalog',
-    name: 'GitHub Catalog Sync',
+    name: 'Software Catalog',
     description:
-      'Browse services, APIs and docs discovered from GitHub in the software catalog.',
+      'Browse sample services, APIs and documentation registered in the demo catalog.',
     category: 'github',
     link: '/catalog',
     linkLabel: 'Open catalog',
-    tags: ['github', 'catalog', 'discovery'],
+    tags: ['github', 'catalog', 'examples'],
   },
   {
     id: 'github-scaffolder',
@@ -136,7 +136,7 @@ export const showcaseItems: ShowcaseItem[] = [
     id: 'github-api-docs',
     name: 'API Explorer',
     description:
-      'Explore OpenAPI definitions synced from GitHub repositories alongside the services that own them.',
+      'Explore sample OpenAPI definitions and see how APIs are listed in the demo catalog.',
     category: 'github',
     link: '/api-docs',
     linkLabel: 'Explore APIs',

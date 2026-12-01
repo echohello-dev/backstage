@@ -88,6 +88,29 @@ describe('ShowcasePage', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('describes the catalog and API examples in the GitHub category', async () => {
+    await renderInTestApp(<ShowcasePage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /^GitHub \(/ }));
+
+    const catalog = within(screen.getByTestId('showcase-card-github-catalog'));
+    expect(catalog.getByText('Software Catalog')).toBeInTheDocument();
+    expect(
+      catalog.getByText(/sample services, APIs and documentation/),
+    ).toBeInTheDocument();
+    expect(catalog.getByRole('link', { name: 'Open catalog' })).toHaveAttribute(
+      'href',
+      '/catalog',
+    );
+
+    const apis = within(screen.getByTestId('showcase-card-github-api-docs'));
+    expect(apis.getByText(/sample OpenAPI definitions/)).toBeInTheDocument();
+    expect(apis.getByRole('link', { name: 'Explore APIs' })).toHaveAttribute(
+      'href',
+      '/api-docs',
+    );
+  });
+
   it('distinguishes live keyword search from the answer-engine extension', async () => {
     await renderInTestApp(<ShowcasePage />);
 
