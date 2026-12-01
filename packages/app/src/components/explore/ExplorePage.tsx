@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
 import { styled } from '@mui/material/styles';
 import { Page, Header, Content } from '@backstage/core-components';
 import SearchIcon from '@mui/icons-material/Search';
@@ -103,7 +104,7 @@ export const ExplorePage = () => {
         subtitle="Discover tools, resources, and integrations available to your team"
       />
       <Content>
-        <Box sx={{ mb: 5 }}>
+        <Box sx={{ mb: 3 }}>
           <Box
             sx={{
               display: 'flex',
@@ -120,6 +121,12 @@ export const ExplorePage = () => {
             deploy, and monitor your applications.
           </Typography>
         </Box>
+
+        <Alert severity="info" sx={{ mb: 3 }}>
+          Each card opens the vendor&apos;s own website. The demo does not
+          integrate with these tools, so the list shows what a tool directory
+          looks like. Cards marked Internal open a page in this portal.
+        </Alert>
 
         <SearchContainer sx={{ mb: 4 }}>
           <TextField

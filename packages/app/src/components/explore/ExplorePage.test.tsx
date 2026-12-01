@@ -4,6 +4,20 @@ import { ExplorePage } from './ExplorePage';
 import { defaultTools } from './toolsConfig';
 
 describe('ExplorePage', () => {
+  it('states that the cards open vendor sites rather than live integrations', async () => {
+    await renderInTestApp(<ExplorePage />);
+
+    expect(
+      screen.getByText(/Each card opens the vendor's own website/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/The demo does not integrate with these tools/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Cards marked Internal open a page in this portal/),
+    ).toBeInTheDocument();
+  });
+
   it('labels search and exposes category selection and the tool count', async () => {
     await renderInTestApp(<ExplorePage />);
 

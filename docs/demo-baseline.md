@@ -53,6 +53,10 @@ result.
    access. Go to **Showcase** and select **Preview template** on the
    **AI Hub Service** card. The template form should show the service details.
    Stop at the preview without submitting the form.
+5. Open **Explore** and check the notice about vendor websites is visible.
+   Select **Visit Kubernetes Dashboard** and check the Kubernetes web
+   dashboard documentation opens in a new tab. Cards marked Internal open a
+   page in this portal.
 
 Record the environment URL, revision if known, and any failed step with
 the page URL and visible error. Record a search miss separately from a
