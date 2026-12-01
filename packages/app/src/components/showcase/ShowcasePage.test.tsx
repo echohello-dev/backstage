@@ -1,5 +1,6 @@
 import { screen, fireEvent, within } from '@testing-library/react';
 import { renderInTestApp } from '@backstage/test-utils';
+import { useNavigate } from 'react-router-dom';
 import { ShowcasePage } from './ShowcasePage';
 import { showcaseItems, countByCategory } from './showcaseConfig';
 
@@ -95,6 +96,54 @@ describe('ShowcasePage', () => {
     expect(
       screen.queryByRole('button', { name: 'Clear filters' }),
     ).not.toBeInTheDocument();
+  });
+
+  it('opens the linked GitHub category and restores it on browser Back', async () => {
+    function BackButton() {
+      const navigate = useNavigate();
+      return (
+        <button type="button" onClick={() => navigate(-1)}>
+          Go back
+        </button>
+      );
+    }
+
+    await renderInTestApp(
+      <>
+        <ShowcasePage />
+        <BackButton />
+      </>,
+      { routeEntries: ['/showcase?category=github'] },
+    );
+
+    expect(
+      screen.getByRole('button', { name: /^GitHub \(/, pressed: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('3 items available');
+    expect(screen.getByText('GitHub Scaffolder Actions')).toBeInTheDocument();
+    expect(screen.queryByText('AI Hub Service')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Code Templates \(/ }));
+    expect(screen.getByText('AI Hub Service')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
+    expect(
+      screen.getByRole('button', { name: /^GitHub \(/, pressed: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('3 items available');
+  });
+
+  it('shows all items when the URL names an unknown category', async () => {
+    await renderInTestApp(<ShowcasePage />, {
+      routeEntries: ['/showcase?category=unknown'],
+    });
+
+    expect(
+      screen.getByRole('button', { name: /^All \(/, pressed: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `${showcaseItems.length} items available`,
+    );
   });
 
   it('describes the catalog and API examples in the GitHub category', async () => {

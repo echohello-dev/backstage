@@ -57,8 +57,8 @@ const highlights = [
   },
   {
     title: 'GitHub integration',
-    body: 'Templates open repositories and pull requests, and the catalog stays in sync with what is actually on GitHub.',
-    link: '/showcase',
+    body: 'Preview templates that create GitHub repositories and pull requests. Running them requires developer permissions.',
+    link: '/showcase?category=github',
     linkLabel: 'See GitHub integration',
   },
   {
