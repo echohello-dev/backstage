@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -28,9 +29,22 @@ const categories: ShowcaseCategory[] = [
 export const ShowcasePage = () => {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<
-    ShowcaseCategory | 'all'
-  >('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  const selectedCategory =
+    categories.find(category => category === categoryParam) ?? 'all';
+
+  const setSelectedCategory = (category: ShowcaseCategory | 'all') => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (category === 'all') {
+      nextParams.delete('category');
+    } else {
+      nextParams.set('category', category);
+    }
+    if (nextParams.toString() !== searchParams.toString()) {
+      setSearchParams(nextParams);
+    }
+  };
 
   const counts = useMemo(() => countByCategory(showcaseItems), []);
   const filtered = useMemo(

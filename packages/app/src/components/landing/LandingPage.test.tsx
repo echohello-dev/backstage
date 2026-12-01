@@ -83,15 +83,23 @@ describe('LandingPage', () => {
     ).toHaveAttribute('href', '/self-service');
   });
 
-  it('links the other highlights to their live surfaces', async () => {
+  it('describes GitHub template access and links to the GitHub showcase category', async () => {
+    await renderInTestApp(<LandingPage />);
+
+    expect(
+      screen.getByText(/Preview templates that create GitHub/),
+    ).toHaveTextContent('Running them requires developer permissions.');
+    expect(
+      screen.getByRole('link', { name: 'See GitHub integration' }),
+    ).toHaveAttribute('href', '/showcase?category=github');
+  });
+
+  it('links the catalog and search highlights to their live surfaces', async () => {
     await renderInTestApp(<LandingPage />);
 
     expect(
       screen.getByRole('link', { name: 'Browse services' }),
     ).toHaveAttribute('href', '/catalog');
-    expect(
-      screen.getByRole('link', { name: 'See GitHub integration' }),
-    ).toHaveAttribute('href', '/showcase');
     expect(
       screen.getByRole('link', { name: 'Search catalog and docs' }),
     ).toHaveAttribute('href', '/search');
