@@ -4,11 +4,16 @@ This page states what a visitor gets in the public demo. It describes the config
 
 ## Sign-in options
 
-The sign-in page offers three providers, wired in `packages/app/src/App.tsx`.
+The sign-in page shows Guest, GitHub and GitLab. Choose **Guest** and then
+**Enter** to try the demo without an account.
 
-- Guest. No account needed. This is the demo path.
-- GitHub. Needs the production GitHub OAuth and app credentials.
-- GitLab. Needs the production GitLab token.
+- **GitHub** sign-in in production uses `AUTH_GITHUB_CLIENT_ID` and
+  `AUTH_GITHUB_CLIENT_SECRET`. The GitHub username must match a catalogue user
+  entity name. The catalogue integration uses separate `CATALOG_GITHUB_APP_*`
+  credentials.
+- **GitLab** appears on the sign-in page, but the checked-in production config
+  has no GitLab OAuth provider settings. `GITLAB_TOKEN` configures the GitLab
+  integration. Sign-in requires separate GitLab OAuth configuration.
 
 ## What a guest can do
 
