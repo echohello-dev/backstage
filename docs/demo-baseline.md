@@ -50,7 +50,7 @@ result.
    shows the **Developers** group. Search indexes can take time to
    populate after startup.
 4. Open **Self-Service** and check that the catalogue explains guest preview
-   access. Go to **Showcase** and select **Preview template** on the
+   access. Go to **Showcase** and select **Preview AI Hub Service** on the
    **AI Hub Service** card. The template form should show the service details.
    Stop at the preview without submitting the form.
 5. Open **Explore** and check the notice about vendor websites is visible.
