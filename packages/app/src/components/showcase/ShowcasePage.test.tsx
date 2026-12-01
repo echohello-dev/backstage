@@ -11,9 +11,18 @@ describe('ShowcasePage', () => {
       'You can preview template forms and steps. Running a template to create a repository or pull request requires developer permissions.',
     );
     const templateLinks = screen.getAllByRole('link', {
-      name: 'Preview template',
+      name: /^Preview /,
     });
-    expect(templateLinks).toHaveLength(8);
+    expect(templateLinks.map(link => link.textContent)).toEqual([
+      'Preview AI Hub Service',
+      'Preview Answer Engine Worker',
+      'Preview MCP Server',
+      'Preview GitHub Blank Repo',
+      'Preview GitHub Pull Request Docs',
+      'Preview GitLab Blank Repo',
+      'Preview GitLab Merge Request Docs',
+      'Preview Answer Engine Worker',
+    ]);
     templateLinks.forEach(link => {
       expect(link).toHaveAttribute(
         'href',
@@ -136,7 +145,7 @@ describe('ShowcasePage', () => {
       extension.getByText(/your own document index and AI Hub/),
     ).toBeInTheDocument();
     expect(
-      extension.getByRole('link', { name: 'Preview template' }),
+      extension.getByRole('link', { name: 'Preview Answer Engine Worker' }),
     ).toHaveAttribute(
       'href',
       '/self-service/templates/default/answer-engine-worker',
