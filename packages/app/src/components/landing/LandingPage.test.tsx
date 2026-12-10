@@ -67,9 +67,6 @@ describe('LandingPage', () => {
     expect(screen.getByText('Software catalog')).toBeInTheDocument();
     expect(screen.getByText('GitHub integration')).toBeInTheDocument();
     expect(screen.getByText('Answer engine')).toBeInTheDocument();
-    expect(
-      screen.getByText(/Search the catalog and TechDocs in one place/),
-    ).toBeInTheDocument();
   });
 
   it('explains guest template previews before linking to the template catalog', async () => {
@@ -94,15 +91,25 @@ describe('LandingPage', () => {
     ).toHaveAttribute('href', '/showcase?category=github');
   });
 
-  it('links the catalog and search highlights to their live surfaces', async () => {
+  it('links the catalog highlight to the catalog', async () => {
     await renderInTestApp(<LandingPage />);
 
     expect(
       screen.getByRole('link', { name: 'Browse services' }),
     ).toHaveAttribute('href', '/catalog');
+  });
+
+  it('distinguishes built-in search from the worker template and links to the Answer Engine showcase', async () => {
+    await renderInTestApp(<LandingPage />);
+
     expect(
-      screen.getByRole('link', { name: 'Search catalog and docs' }),
-    ).toHaveAttribute('href', '/search');
+      screen.getByText(/built-in keyword search across the catalog and TechDocs/),
+    ).toHaveTextContent(
+      'Preview the Answer Engine Worker template to see how to add generated answers.',
+    );
+    expect(
+      screen.getByRole('link', { name: 'See the Answer Engine showcase' }),
+    ).toHaveAttribute('href', '/showcase?category=answer-engine');
   });
 
   it('renders the footer with a second path into the demo', async () => {
