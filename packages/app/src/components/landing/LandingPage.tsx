@@ -63,9 +63,9 @@ const highlights = [
   },
   {
     title: 'Answer engine',
-    body: 'Search the catalog and TechDocs in one place. The showcase explains how an answer engine can extend this search foundation.',
-    link: '/search',
-    linkLabel: 'Search catalog and docs',
+    body: 'Use built-in keyword search across the catalog and TechDocs. Preview the Answer Engine Worker template to see how to add generated answers.',
+    link: '/showcase?category=answer-engine',
+    linkLabel: 'See the Answer Engine showcase',
   },
 ];
 
